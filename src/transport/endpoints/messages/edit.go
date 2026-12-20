@@ -78,6 +78,10 @@ func Edit(c *gin.Context, r *core.BaseHandler) {
 		} else {
 			newMessageText = strings.Trim(newMessageText, " \t\r\n\u200b\ufeff\u00a0\u200c\u200d")
 		}
+		if isMessageTooLong(newMessageText) {
+			r.Reject(c, 914, "Message is too long")
+			return
+		}
 		finalText = newMessageText
 		updates["text"] = db_models.EncryptedJSON(newMessageText)
 	}
