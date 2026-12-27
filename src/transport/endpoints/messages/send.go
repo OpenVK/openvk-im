@@ -272,7 +272,7 @@ func Send(c *gin.Context, r *core.BaseHandler) {
 		return
 	}
 
-	if len(message) > 9000 {
+	if isMessageTooLong(message) {
 		r.Reject(c, 914, "Message is too long")
 		return
 	}
